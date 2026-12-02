@@ -151,6 +151,10 @@ function setupOverlapBar(a: ColumnController, b: ColumnController): void {
 
 async function bootstrap(): Promise<void> {
   const { a, b } = mountColumns();
+  // 实测/排查钩子：只读地暴露各栏当前片段，便于验证脚本核对压缩包结构。
+  (window as unknown as { __gearCompareDebug?: unknown }).__gearCompareDebug = {
+    getClip: (id: 'a' | 'b') => (id === 'a' ? a : b).getClip(),
+  };
   setupTimeline(a, b);
   setupOverlapBar(a, b);
   // 两栏默认均为带帧号的内置演示，页面打开即有动态齿轮与帧号。

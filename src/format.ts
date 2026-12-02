@@ -1,4 +1,4 @@
-import type { Frame } from './types';
+import type { PackedFrame } from './types';
 
 /** 格式化为带正负号的秒数，保留 3 位小数，使用排版减号 U+2212。 */
 export function formatRelMs(ms: number): string {
@@ -25,6 +25,13 @@ export function formatFrameNo(frameNo: number): string {
   return `#${String(frameNo).padStart(6, '0')}`;
 }
 
+/** 字节数（用于展示压缩包体积）。 */
+export function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
+
 let clipSeq = 0;
 export function nextClipId(columnId: string): string {
   clipSeq += 1;
@@ -35,10 +42,13 @@ export function nextClipId(columnId: string): string {
  * 在按 t 升序的帧数组中，找 t <= targetT 的最后一帧（即“不晚于所选时刻的最近一帧”）。
  * 若 targetT 早于首帧，返回 null（调用方据此显示“首帧之前留空”）。
  */
-export function latestFrameAtOrBefore(frames: readonly Frame[], targetT: number): Frame | null {
+export function latestFrameAtOrBefore<T extends { t: number }>(
+  frames: readonly T[],
+  targetT: number,
+): T | null {
   let lo = 0;
   let hi = frames.length - 1;
-  let answer: Frame | null = null;
+  let answer: T | null = null;
   while (lo <= hi) {
     const mid = (lo + hi) >> 1;
     const f = frames[mid];
@@ -50,4 +60,10 @@ export function latestFrameAtOrBefore(frames: readonly Frame[], targetT: number)
     }
   }
   return answer;
+}
+
+/** 供 UI 打印的片段帧范围（首帧/末帧元数据）。 */
+export function clipBounds(frames: readonly PackedFrame[]): { first: PackedFrame; last: PackedFrame } | null {
+  if (frames.length === 0) return null;
+  return { first: frames[0], last: frames[frames.length - 1] };
 }

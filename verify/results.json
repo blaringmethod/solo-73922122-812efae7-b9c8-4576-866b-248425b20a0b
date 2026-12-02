@@ -1,6 +1,6 @@
 {
   "base": "http://127.0.0.1:4173",
-  "total": 34,
+  "total": 64,
   "failed": 0,
   "results": [
     {
@@ -11,137 +11,232 @@
     {
       "name": "T1 演示画布有实际齿轮画面（非空/多色）",
       "ok": true,
-      "detail": "{\"mean\":47.8380432455577,\"colors\":47}"
+      "detail": "{\"mean\":47.740526653821455,\"colors\":47}"
     },
     {
-      "name": "T2 A 栏留片成功并生成 clipId",
+      "name": "T2 留片键按下瞬间取走当时缓存全部帧（缓存清空并进入压缩）",
       "ok": true,
-      "detail": "clip-a-mx5plzq1-1"
+      "detail": "cache 32 → 0, encodingFrames=34"
     },
     {
-      "name": "T2 留片按钮文案保持“留片”（便于识别）",
+      "name": "T2 压缩期间本栏留片键禁用",
       "ok": true,
-      "detail": ""
+      "detail": "disabled=true"
     },
     {
-      "name": "T2 状态行提示第 1 次/换片",
+      "name": "T2 压缩期间另一栏留片键不受影响（可独立留片）",
       "ok": true,
-      "detail": ""
+      "detail": "B disabled=false"
     },
     {
-      "name": "T3 B 栏留片成功",
+      "name": "T2 压缩期间显示压缩进度",
       "ok": true,
-      "detail": "clip-b-mx5pm0ky-2"
+      "detail": "整段无损压缩中 · 0/34 帧（本栏留片键暂停）"
     },
     {
-      "name": "T3 两段保留区间被判定重叠且给出毫秒数",
+      "name": "T2 整段压缩成功前不产生/替换片段",
       "ok": true,
-      "detail": "overlap=1520ms"
+      "detail": "clipId=false"
     },
     {
-      "name": "T2 早于首帧时 A 栏留空占位可见并给出首帧相对时间",
+      "name": "T2 压缩期间取景照常（帧号继续递增）",
       "ok": true,
-      "detail": "所选 −3.000 s ＜ 首帧相对 −2.127 s"
+      "detail": "#33 → #35"
     },
     {
-      "name": "T2 零点显示不晚于按键时刻的最近帧（相对时间接近 0）",
+      "name": "T2 压缩期间新帧继续进入滚动缓存",
       "ok": true,
-      "detail": "rel=-60ms frame=#38"
+      "detail": "cache=2"
     },
     {
-      "name": "T2 徽章标出该帧相对时间与帧号",
+      "name": "T2 整段压缩完成后才替换本栏片段",
       "ok": true,
-      "detail": ""
+      "detail": "clip=clip-a-mx6i8qyt-1 take=1 frames=34 (按键时缓存 34)"
     },
     {
-      "name": "T2 对照画布确实画出留住的齿轮帧",
+      "name": "T2 片段以无损压缩包保存并记录体积",
       "ok": true,
-      "detail": "{\"mean\":48.444979661742664,\"colors\":46}"
+      "detail": "bytes=7603531 | 已留片 · 第 1 次 · 34 帧 PNG 无损（7.25 MB）"
     },
     {
-      "name": "T4 A 所选 -1500ms → 显示帧不晚于所选且落在缓存窗口内",
+      "name": "T2 压缩完成后留片键恢复可用（缓存已有新帧）",
       "ok": true,
-      "detail": "rel=-1544 frame=#3"
+      "detail": "disabled=false cache=12"
     },
     {
-      "name": "T4 B 所选 -1500ms → 显示帧不晚于所选且落在缓存窗口内",
-      "ok": true,
-      "detail": "rel=-1507 frame=#30"
-    },
-    {
-      "name": "T4 拖动时间轴后对照帧确实切换（画布像素变化）",
+      "name": "T2 压缩完成后不再显示压缩提示",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "T5 A 栏换片成功（clipId 变化、第 2 次）",
+      "name": "T3 B 栏整段压缩留片成功",
       "ok": true,
-      "detail": "clip-a-mx5plzq1-1 → clip-a-mx5pm3sz-3 take=2"
+      "detail": "clip-b-mx6i8sln-2 take=1 frames=43"
     },
     {
-      "name": "T5 A 新片段在 -800 处正常出帧",
+      "name": "T3 两段墙上保留区间按零点判定（提示条持续更新）",
       "ok": true,
-      "detail": "frame=#142"
+      "detail": "overlap=1283ms B 按键≈19:14:25.704 缓存跨度=2967ms"
     },
     {
-      "name": "T5 只换 A 后 B 的片段身份不变",
+      "name": "T4 早于首帧时 A 栏留空并给出首帧相对时间",
       "ok": true,
-      "detail": "clip-b-mx5pm0ky-2 === clip-b-mx5pm0ky-2"
+      "detail": "所选 −3.000 s ＜ 首帧相对 −1.858 s"
     },
     {
-      "name": "T5 只换 A 后 B 在同一时间轴位置的帧/相对时间/像素完全不变",
+      "name": "T4 首帧之前清空画面与加载提示，不启新解码",
       "ok": true,
-      "detail": "frame 45→45, rel -807→-807"
+      "detail": "loading=false held=1"
     },
     {
-      "name": "T5 换片后重叠提示条仍展示两栏区间（状态独立刷新）",
+      "name": "T4 零点显示不晚于按键时刻的最近帧（相对时间接近 0）",
+      "ok": true,
+      "detail": "rel=-58ms frame=#34"
+    },
+    {
+      "name": "T4 对照画布确实画出解码后的齿轮帧",
+      "ok": true,
+      "detail": "{\"mean\":48.08285163776493,\"colors\":45}"
+    },
+    {
+      "name": "T5 每帧解码后像素签名与压缩前一致（逐帧核对）",
+      "ok": true,
+      "detail": "[{\"target\":-1828,\"frame\":\"1\",\"match\":\"true\",\"held\":2,\"same\":true},{\"target\":-1474,\"frame\":\"2\",\"match\":\"true\",\"held\":2,\"same\":true},{\"target\":-1120,\"frame\":\"8\",\"match\":\"true\",\"held\":2,\"same\":true},{\"target\":-766,\"frame\":\"16\",\"match\":\"true\",\"held\":2,\"same\":true},{\"target\":-412,\"frame\":\"25\",\"match\":\"true\",\"held\":2,\"same\":true},{\"target\":-58,\"frame\":\"34\",\"match\":\"true\",\"held\":2,\"same\":true}]"
+    },
+    {
+      "name": "T5 帧号徽章与所选时刻匹配（不晚于所选）",
+      "ok": true,
+      "detail": "[\"1\",\"2\",\"8\",\"16\",\"25\",\"34\"]"
+    },
+    {
+      "name": "T5 任一时刻实际持有解码位图 ≤ 2",
+      "ok": true,
+      "detail": "[2,2,2,2,2,2]"
+    },
+    {
+      "name": "T5 页面上显示实际持有解码位图数",
+      "ok": true,
+      "detail": "解码位图 2/2"
+    },
+    {
+      "name": "T5 无损包解压出的 RGBA 与解码画布逐字节一致（首/中/末帧）",
+      "ok": true,
+      "detail": "[{\"frameNo\":1,\"diff\":0},{\"frameNo\":18,\"diff\":0},{\"frameNo\":34,\"diff\":0}]"
+    },
+    {
+      "name": "T6 连续拖轴期间页上持有解码位图始终 ≤ 2",
+      "ok": true,
+      "detail": "held=2"
+    },
+    {
+      "name": "T6 连续拖轴结束后显示的是最终所选帧（不晚于所选）且像素签名一致",
+      "ok": true,
+      "detail": "target=-700 rel=-708 sig=true"
+    },
+    {
+      "name": "T6 连续拖轴后持有数仍 ≤ 2",
+      "ok": true,
+      "detail": "held=2"
+    },
+    {
+      "name": "T7 A 栏换片成功（第 2 次，整段压缩完成后替换）",
+      "ok": true,
+      "detail": "clip-a-mx6i8qyt-1 → clip-a-mx6i91ec-3 take=2"
+    },
+    {
+      "name": "T7 只换 A 后 B 的片段身份不变",
+      "ok": true,
+      "detail": "clip-b-mx6i8sln-2 === clip-b-mx6i8sln-2"
+    },
+    {
+      "name": "T7 只换 A 后 B 的帧/相对时间/像素完全不变",
+      "ok": true,
+      "detail": "frame 45→45, rel -1385→-1385"
+    },
+    {
+      "name": "T7 A 栏换片后旧片段解码位图已释放（不属于当前片段）",
+      "ok": true,
+      "detail": "held=0"
+    },
+    {
+      "name": "T8 压缩失败时页面给出中文错误提示",
+      "ok": true,
+      "detail": "压缩失败：整段第 3 次压缩失败（测试注入）；原片段与回看不受影响。"
+    },
+    {
+      "name": "T8 压缩失败不替换原片段（clipId/次数不变）",
+      "ok": true,
+      "detail": "clip-a-mx6i91ec-3/2 → clip-a-mx6i91ec-3/2"
+    },
+    {
+      "name": "T8 压缩失败后留片键恢复可用",
+      "ok": true,
+      "detail": "disabled=false"
+    },
+    {
+      "name": "T8 压缩失败后原片回看像素不变",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "T6 重开取景后缓存立即清空（帧数=0）",
+      "name": "T8 失败后 B 栏不受影响",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T8 失败后再次留片可成功（第 4 次按键）",
+      "ok": true,
+      "detail": "take=4"
+    },
+    {
+      "name": "T9 重开取景后缓存立即清空（帧数=0）",
       "ok": true,
       "detail": "frames=0 | 缓存 0 帧 · 0.00 s"
     },
     {
-      "name": "T6 缓存为空瞬间留片/换片键禁用（有新帧后才解禁）",
-      "ok": true,
-      "detail": "saveDisabled=true"
-    },
-    {
-      "name": "T6 重开取景不清除已留 B 片段",
+      "name": "T9 缓存为空瞬间留片/换片键禁用",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "T6 重开取景后时间轴上的 B 帧保持不变",
+      "name": "T9 重开取景不清除已留 B 片段",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "T6 重开后有新帧到达且帧号重新计数",
-      "ok": true,
-      "detail": "live B 帧 #000008 · 22 fps"
-    },
-    {
-      "name": "T6 新帧到达后 B 可以换片（第 2 次）",
-      "ok": true,
-      "detail": "take=2"
-    },
-    {
-      "name": "T7 播放扫帧时滑块自动移动且按钮为暂停态",
-      "ok": true,
-      "detail": "pressed=true slider=-636"
-    },
-    {
-      "name": "T7 再次点击可暂停扫帧",
+      "name": "T9 重开取景后时间轴上的 B 帧像素不变",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "T7 回到零点按钮把时间轴归 0",
+      "name": "T9 重开后有新帧到达且帧号重新计数",
+      "ok": true,
+      "detail": "live B 帧 #000015 · 24 fps"
+    },
+    {
+      "name": "T9 新帧到达后 B 可以换片（第 2 次）",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "T10 播放扫帧时滑块自动移动且按钮为暂停态",
+      "ok": true,
+      "detail": "pressed=true slider=-702"
+    },
+    {
+      "name": "T10 再次点击可暂停扫帧",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T10 回到零点按钮把时间轴归 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T10 收尾时两栏持有解码位图均 ≤ 2",
+      "ok": true,
+      "detail": "[2,2]"
     },
     {
       "name": "主页面无未捕获页面错误/console error",
@@ -149,27 +244,82 @@
       "detail": ""
     },
     {
-      "name": "T8 摄像头（假设备）出帧并进入缓存",
+      "name": "T17 压缩进行中：本栏留片键暂停、另一栏可留片、进度提示可见",
       "ok": true,
-      "detail": "frame #000003"
+      "detail": "A disabled=true pillHidden=false"
     },
     {
-      "name": "T8 摄像头片段可留片并在时间轴零点出帧",
+      "name": "T17 压缩进行中取景帧号继续增长",
       "ok": true,
-      "detail": "blank=false rel=-35ms"
+      "detail": "#41 → #54"
     },
     {
-      "name": "T8 摄像头流程无页面错误",
+      "name": "T11 首次留片即压缩失败：中文提示且无片段、键恢复",
+      "ok": true,
+      "detail": "压缩失败：整段第 1 次压缩失败（测试注入）；可稍后重试。"
+    },
+    {
+      "name": "T12 解码期间显示加载提示",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "T9 摄像头不可用时显示中文错误且不崩溃",
+      "name": "T12 解码完成后加载提示消失且像素签名一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T13 摄像头（假设备）出帧并进入缓存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T13 摄像头片段无损压缩后可回看且像素一致",
+      "ok": true,
+      "detail": "blank=false sig=true"
+    },
+    {
+      "name": "T13 摄像头流程无页面错误",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T14 摄像头不可用时显示中文错误且不崩溃",
       "ok": true,
       "detail": "未检测到摄像头设备。可切换到「内置演示」继续对照。"
     },
     {
-      "name": "T9 错误条“改用内置演示”可恢复出帧",
+      "name": "T14 错误条“改用内置演示”可恢复出帧",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T15 片段保存为 PNG 无损包（签名/尺寸/色彩类型正确）",
+      "ok": true,
+      "detail": "{\"sig\":[137,80,78,71,13,10,26,10],\"width\":640,\"height\":360,\"bitDepth\":8,\"colorType\":6,\"frames\":12,\"idatTotal\":220095,\"packBytes\":2643083,\"asset\":\"/assets/index-Diiq3KAU.js\"}"
+    },
+    {
+      "name": "T16 换片压缩中拖轴仍显示当前片段（整段完成前不替换）且像素签名一致",
+      "ok": true,
+      "detail": "clip=clip-a-mx6i9zs3-2 sig=true state@click=replacing"
+    },
+    {
+      "name": "T16 压缩中重开取景会取消本次压缩并保留原片段",
+      "ok": true,
+      "detail": "clip-a-mx6i9zs3-2 → clip-a-mx6i9zs3-2 | 本次压缩已取消（重开取景）· 保留第 2 次原片段"
+    },
+    {
+      "name": "T16 取消后压缩提示消失、原片回看像素不变",
+      "ok": true,
+      "detail": "pillHidden=true"
+    },
+    {
+      "name": "T16 取消后新帧到达即恢复留片键",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "T16 取消压缩流程无页面错误",
       "ok": true,
       "detail": ""
     }

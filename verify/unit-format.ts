@@ -1,12 +1,12 @@
 // 纯逻辑单测：latestFrameAtOrBefore 的“不晚于所选时刻的最近一帧”语义。
 // 运行：node --experimental-strip-types verify/unit-format.ts
 import { latestFrameAtOrBefore } from '../src/format.ts';
-import type { Frame } from '../src/types.ts';
+import type { PackedFrame } from '../src/types.ts';
 
-function makeFrame(t: number, i: number): Frame {
+function makeFrame(t: number, i: number): PackedFrame {
   return {
     seq: i, frameNo: i + 1, t, wall: 0, width: 640, height: 360,
-    bitmap: {} as ImageBitmap, source: 'demo',
+    offset: 0, byteLength: 0, sig: '', source: 'demo',
   };
 }
 

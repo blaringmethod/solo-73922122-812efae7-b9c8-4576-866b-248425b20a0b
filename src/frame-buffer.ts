@@ -8,7 +8,7 @@ export const BUFFER_MAX_FRAMES = 240;
 /**
  * 每栏独立的滚动帧缓存。
  * - push 时按时间窗口淘汰旧帧并 close 其 ImageBitmap；
- * - takeAll 把当前帧所有权整体移交给「留片」片段，缓存清空但不销毁位图
+ * - takeAll 把当前帧所有权整体移交给「留片」压缩批次，缓存清空但不销毁位图
  *   （这正是“留住当时缓存里的帧，取景照常”）。
  */
 export class FrameBuffer {
@@ -55,7 +55,7 @@ export class FrameBuffer {
     this.frames = [];
   }
 
-  /** 取走全部帧（所有权转移给 Clip），缓存重置为空。 */
+  /** 取走全部帧（所有权转移给留片压缩批次），缓存重置为空。 */
   takeAll(): Frame[] {
     const taken = this.frames;
     this.frames = [];
@@ -63,8 +63,8 @@ export class FrameBuffer {
   }
 }
 
-/** 释放一个已被替换的旧片段持有的位图。 */
-export function disposeClipFrames(frames: readonly Frame[]): void {
+/** 释放一批位图（留片压缩完成 / 失败后、或压缩期间被重开取消时）。 */
+export function disposeBitmaps(frames: readonly Frame[]): void {
   for (const f of frames) {
     try {
       f.bitmap.close();
